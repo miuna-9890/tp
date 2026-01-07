@@ -4,6 +4,12 @@ plugins {
     id 'com.github.johnrengelman.shadow' version '7.1.2'
     id 'application'
     id 'jacoco'
+    id 'org.openjfx.javafxplugin' version '0.0.13'
+}
+
+javafx {
+    version = '17.0.7'
+    modules = [ 'javafx.web' ] // the javafx web is needed for the help page
 }
 
 mainClassName = 'seedu.address.Main'
@@ -15,6 +21,11 @@ repositories {
     mavenCentral()
     maven { url 'https://oss.sonatype.org/content/repositories/snapshots/' }
 }
+
+run {
+    enableAssertions = true
+}
+
 
 checkstyle {
     toolVersion = '10.2'
@@ -66,7 +77,11 @@ dependencies {
 }
 
 shadowJar {
-    archiveFileName = 'addressbook.jar'
+    archiveFileName = 'cher.jar'
+}
+
+run {
+    enableAssertions = true
 }
 
 defaultTasks 'clean', 'test'
